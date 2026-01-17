@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Saimu Appe 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(-45deg,#ff4ecd,#6a00ff,#ff9a9e,#00c6ff);
+  background-size:400% 400%;
+  animation:bgMove 15s ease infinite;
+  color:#fff;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* START SCREEN */
+#start{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#ff5fa2,#2b0036);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+#start button{
+  padding:18px 50px;
+  font-size:22px;
+  border:none;
+  border-radius:50px;
+  background:white;
+  color:#ff2f92;
+  cursor:pointer;
+  box-shadow:0 0 40px white;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  50%{transform:scale(1.15)}
+}
+
+/* SCENE */
+#scene{
+  opacity:0;
+  transition:opacity 3s;
+  text-align:center;
+  position:relative;
+  height:100vh;
+}
+
+/* TEXT */
+h1{
+  margin-top:20vh;
+  font-size:3.4em;
+  color:#fff;
+  text-shadow:0 0 20px pink,0 0 60px hotpink;
+  animation:glow 3s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 20px pink}
+  to{text-shadow:0 0 60px hotpink}
+}
+
+p{
+  margin-top:25px;
+  font-size:1.4em;
+  line-height:1.6;
+  opacity:0;
+  animation:fadeUp 3s forwards 2s;
+}
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(-20px)}
+}
+
+/* FLYING OBJECTS */
+.fly{
+  position:absolute;
+  animation:flyUp linear infinite;
+}
+@keyframes flyUp{
+  0%{transform:translateY(110vh) scale(0.5);opacity:0}
+  30%{opacity:1}
+  100%{transform:translateY(-10vh) scale(1.2);opacity:0}
+}
+
+.butterfly{font-size:44px;filter:drop-shadow(0 0 20px hotpink)}
+.heart{font-size:26px;color:pink}
+.sparkle{font-size:18px;color:#fff}
+.petal{font-size:30px}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+  <button onclick="begin()">Open Your Surprise 💖</button>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_8d45c71b35.mp3">
+</audio>
+
+<div id="scene">
+  <h1>Happy Birthday<br>Saimu Appe 🎂</h1>
+  <p>
+    The sky shines brighter today ✨<br>
+    Because **you were born** 💕<br><br>
+    May love, magic and happiness<br>
+    fly around you forever 🌸🦋
+  </p>
+</div>
+
+<script>
+function begin(){
+  start.style.display="none";
+  scene.style.opacity=1;
+  music.play();
+  setInterval(spawn,200);
+}
+
+function spawn(){
+  const items=[
+    {c:'butterfly',t:'🦋'},
+    {c:'heart',t:'❤'},
+    {c:'sparkle',t:'✨'},
+    {c:'petal',t:'🌸'}
+  ];
+  const i=items[Math.floor(Math.random()*items.length)];
+  const d=document.createElement('div');
+  d.className=`fly ${i.c}`;
+  d.innerHTML=i.t;
+  d.style.left=Math.random()*100+'%';
+  d.style.animationDuration=6+Math.random()*6+'s';
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),12000);
+}
+</script>
+
+</body>
+</html>
